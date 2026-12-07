@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אגם העתיד</title>
+<meta name="description" content="אגם העתיד – ייזום ובנייה של פרויקטים למגורים, עם התמחות בהתחדשות עירונית. אשקלון, בת ים, חולון, קריית גת.">
+<link rel="icon" href="img/logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE premium residential developer, calm and confident
+   IDEA the company's own renders, shown as a live model: choose a site, see it built; touch the render to see its drawing
+   PICTURE full-bleed project renders, a render that turns to pencil under the finger, a spatial browser of the four sites
+   COLOUR Agam brand: charcoal #2B2620, cream #F6EFE5, paper #FBF8F3, sand #EAE0D1, gold #D1B57D, bronze #8A5A2B
+   TYPE Frank Ruhl Libre for display, Heebo for text (as in the company deck)
+   LAYOUT full-bleed chapters alternating charcoal and cream, content to 1240px */
+:root{--char:#2B2620;--char2:#221e19;--char3:#37312a;--cream:#F6EFE5;--paper:#FBF8F3;--sand:#EAE0D1;--gold:#D1B57D;--bronze:#8A5A2B;--brown:#5A4E42;--mute:#7B6F63;--soft:#CAC0AF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--char)}
+body{margin:0;background:var(--char);color:var(--cream);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5vw,66px)}
+h3{font:700 22px/1.2 Heebo,sans-serif}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.k{display:block;font:500 15px Heebo;color:var(--gold);margin-bottom:14px}
+.lede{font-size:19px;max-width:58ch;margin-top:20px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--gold);color:var(--char);font:700 16px Heebo;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#dcc492;transform:translateY(-1px)}
+.btn.line{background:transparent;color:var(--cream);border:1px solid #f6efe555}
+.btn.dark{background:var(--char);color:var(--cream)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:14px;inset-inline:max(3vw,12px);z-index:40;display:flex;align-items:center;gap:18px;padding:7px;padding-inline-start:18px;border-radius:999px;background:#2B2620d9;border:1px solid #f6efe51f;backdrop-filter:blur(14px);max-width:1240px;margin-inline:auto}
+.nav .logo img{height:40px;width:auto}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 auto 0 0;padding:0}
+.nav ul a{display:block;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--soft);font-size:15px}
+.nav ul a:hover{background:#f6efe514;color:var(--cream)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:920px){.nav ul{display:none}.nav .btn{margin-inline-start:auto}}
+</style>
+<header class="nav">
+  <a class="logo" href="#top"><img src="img/logo-cream.png" alt="אגם העתיד – העתיד מתחיל כאן" width="103" height="40"></a>
+  <ul>
+    <li><a href="#film">הסרט</a></li>
+    <li><a href="#projects">פרויקטים</a></li>
+    <li><a href="#surface">התכנון</a></li>
+    <li><a href="#story">התהליך</a></li>
+    <li><a href="#residents">לדיירים</a></li>
+    <li><a href="#team">מי אנחנו</a></li>
+  </ul>
+  <a class="btn" href="#contact">בדיקת בניין</a>
+</header>
+
+<style>
+.hero{position:relative;height:100svh;min-height:680px;max-height:1080px;overflow:hidden;background:var(--char2);perspective:1400px}
+.hero .frame{position:absolute;inset:-3%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hero .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.2s,transform 7s ease-out}
+.hero .shot.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,#2B2620f2 0%,#2B2620b3 32%,#2B262000 62%),linear-gradient(to top,#2B2620e6 0%,#2B262000 32%);pointer-events:none}
+.htext{position:absolute;z-index:2;top:clamp(110px,17vh,180px);inset-inline-start:max(5vw,16px);max-width:min(640px,90vw)}
+.htext .tag{color:var(--gold);font-size:18px;margin-bottom:16px;display:block}
+.htext h1{font-size:clamp(46px,7vw,100px);font-weight:500;line-height:1}
+.htext p{font-size:19px;max-width:40ch;margin-top:22px;color:#e6ddd0}
+.htext .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hctl{position:absolute;z-index:2;bottom:26px;inset-inline:max(5vw,16px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #f6efe540;background:#2B262088;color:var(--cream);font:500 15px Heebo;cursor:pointer;backdrop-filter:blur(8px);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.chip small{color:var(--soft);font-size:13px}
+.chip[aria-pressed=true]{background:var(--cream);color:var(--char);border-color:var(--cream)}
+.chip[aria-pressed=true] small{color:var(--mute)}
+.readout{display:flex;align-items:baseline;gap:12px;white-space:nowrap;background:#2B2620b3;border:1px solid #f6efe526;border-radius:16px;padding:12px 18px;backdrop-filter:blur(8px)}
+.readout b{font:500 38px/1 "Frank Ruhl Libre",serif}
+.readout b.n{color:var(--gold)}
+.readout span{font-size:13px;color:var(--soft)}
+.readout i{font-style:normal;color:var(--gold);font-size:22px}
+.hnote{position:absolute;z-index:2;top:96px;left:max(3vw,16px);font-size:13px;color:#f6efe5aa}
+@media(max-width:760px){.hero::after{background:linear-gradient(to top,#2B2620 8%,#2B2620cc 45%,#2B262055 75%,#2B2620aa 100%)}.chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:2px}.hctl{gap:12px}.hnote{display:none}.htext{top:100px}.htext p{font-size:17px}}
+</style>
+<section class="hero" id="top" aria-label="פתיח">
+  <div class="frame" id="frame"></div>
+  <p class="hnote">הדמיה להמחשה בלבד</p>
+  <div class="htext">
+    <span class="tag">ההורים שלנו בנו את הארץ. אנחנו נחדש אותה.</span>
+    <h1>מחדשים את<br>הערים של ישראל</h1>
+    <p>אגם העתיד יוזמת ובונה פרויקטים למגורים ברחבי ישראל, עם התמחות בהתחדשות עירונית.</p>
+    <div class="cta"><a class="btn" href="#projects">לפרויקטים שלנו</a><a class="btn line" href="#residents">דייר בבניין ותיק?</a></div>
+  </div>
+  <div class="hctl">
+    <div class="chips" id="chips" role="group" aria-label="בחירת פרויקט"></div>
+    <div class="readout" aria-live="polite"><b id="rOld">49</b><span>דירות היום</span><i aria-hidden="true">←</i><b class="n" id="rNew">259</b><span>דירות מתוכננות</span></div>
+  </div>
+</section>
+
+<style>
+.stats{background:var(--gold);color:var(--char)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat b{display:block;font:500 clamp(44px,5.6vw,76px)/1 "Frank Ruhl Libre",serif}
+.stat span{font-weight:500;color:#4a3d2c}
+.stats .band{padding-block:46px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats"><div class="band"><div class="wrap">
+  <div class="stat"><b>עשרות</b><span>פרויקטים בתהליך, בביצוע ושהסתיימו</span></div>
+  <div class="stat"><b>אלפי</b><span>יחידות דיור בניסיון ההנהלה</span></div>
+  <div class="stat"><b>20+</b><span>שנות ניסיון ביזמות נדל״ן</span></div>
+  <div class="stat"><b>2019</b><span>שנת הקמה</span></div>
+</div></div></section>
+
+<style>
+.film{background:var(--char2)}
+.film .wrap{display:grid;gap:28px}
+.film h2{font-size:clamp(32px,4.4vw,58px)}
+.film h2 b{color:var(--gold);font-weight:500}
+.player{position:relative;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 40px 90px -40px #000}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+</style>
+<section class="film band" id="film"><div class="wrap">
+  <div><span class="k">ההורים שלנו בנו את הארץ</span><h2>אנו, הדור הזה, מכריזים בזאת <b>על חידושה.</b></h2></div>
+  <div class="player"><video controls playsinline preload="metadata" poster="img/film-poster.webp" aria-label="סרט התדמית של אגם העתיד"><source src="video/agam-film.mp4" type="video/mp4"></video></div>
+</div></section>
+
+<style>
+.projects{background:var(--char)}
+.browser{display:grid;grid-template-columns:minmax(0,1fr) 340px;margin-top:44px;border-radius:24px;overflow:hidden;background:var(--char2);border:1px solid #f6efe517}
+.bbar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid #f6efe514;color:var(--mute);font-size:14px}
+.bbar img{height:28px;width:auto}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:36px;padding-inline:calc(50% - min(290px,38vw));scrollbar-width:none;background:linear-gradient(#2f2924,#221e19)}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(580px,76vw);scroll-snap-align:center;padding:0 10px;transition:filter .5s,opacity .5s,transform .5s;filter:blur(3px) grayscale(.4);opacity:.4;transform:scale(.9);cursor:pointer}
+.slide.on{filter:none;opacity:1;transform:none}
+.slide img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;box-shadow:0 30px 60px -30px #000}
+.slide h3{margin-top:16px;font:500 26px "Frank Ruhl Libre",serif}
+.slide p{color:var(--mute);font-size:15px}
+.panel{padding:28px;border-inline-start:1px solid #f6efe514;display:grid;align-content:start;gap:20px;background:#26211c}
+.panel .k{margin:0}
+.panel h3{font:500 34px/1.1 "Frank Ruhl Libre",serif}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nums div{background:var(--char3);border-radius:14px;padding:16px}
+.nums b{display:block;font:500 40px/1 "Frank Ruhl Libre",serif;color:var(--cream)}
+.nums div.n b{color:var(--gold)}
+.nums span{font-size:14px;color:var(--soft)}
+.mult{font:500 22px "Frank Ruhl Libre",serif;color:var(--soft)}
+.mult b{color:var(--gold);font-size:30px}
+.bnav{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid #f6efe514}
+.bnav .tabs{display:flex;gap:4px;flex:1}
+.bnav .tabs button{flex:1;min-height:46px;border:0;background:none;color:var(--mute);font:500 15px Heebo;border-top:2px solid #f6efe51a;cursor:pointer;white-space:nowrap;padding:0 6px}
+.bnav .tabs button[aria-current=true]{color:var(--cream);border-color:var(--gold)}
+.arr{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #f6efe533;background:none;color:var(--cream);font-size:18px;cursor:pointer}
+.pmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:40px}
+.mapfig{margin:0;background:radial-gradient(circle at 60% 40%,#37312a,#221e19);border-radius:24px;border:1px solid #f6efe517;aspect-ratio:460/520;max-height:560px;justify-self:center;width:100%}
+.mapfig svg{width:100%;height:100%;display:block}
+.plist{display:grid;gap:22px}
+.grp{border-top:1px solid #f6efe52a;padding-top:16px}
+.grp h3{font:500 34px "Frank Ruhl Libre",serif;display:flex;align-items:center;gap:12px}
+.grp p{font-size:20px;color:var(--soft);margin-top:6px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.dot.done{background:var(--cream)}.dot.plan{background:var(--gold)}
+@media(max-width:820px){.pmap{grid-template-columns:minmax(0,1fr)}.mapfig{max-width:460px}}
+.disc{color:var(--mute);font-size:14px;margin-top:16px}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px}
+.filt:empty{display:none}
+.filt button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #f6efe533;background:none;color:var(--soft);font:500 15px Heebo;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--cream);color:var(--char);border-color:var(--cream)}
+@media(max-width:920px){.browser{grid-template-columns:minmax(0,1fr)}.panel{border:0;border-top:1px solid #f6efe514}.track{padding-block:24px}.bnav .tabs button{font-size:13px}}
+</style>
+<section class="projects band" id="projects"><div class="wrap">
+  <span class="k">הפרויקטים</span>
+  <h2>עשרות פרויקטים.<br>מהתוכנית הראשונה ועד המפתח.</h2>
+  <p class="lede">פרויקטים שנמסרו ופרויקטים בתהליך, מתל אביב ועד קריית גת. רק בפרויקטים שבתהליך ומוצגים כאן, 212 דירות ותיקות יוחלפו בכ־1,100 דירות חדשות.</p>
+  <div class="pmap">
+    <figure class="mapfig"><svg id="pmap" viewBox="40 40 460 520" role="img" aria-label="מפת הפרויקטים: נמסרו בתל אביב, ברמת גן ובאשקלון; בתהליך באשקלון, בבת ים, בחולון ובקריית גת"></svg></figure>
+    <div class="plist">
+      <div class="grp"><h3><i class="dot done"></i>נמסר</h3><p>תל אביב · רמת גן · אשקלון</p></div>
+      <div class="grp"><h3><i class="dot plan"></i>בתהליך</h3><p>אשקלון · בת ים · חולון · קריית גת</p></div>
+      <p class="disc" style="margin:0">הפרויקטים שבתהליך מוצגים כאן עם ההדמיות ומספרי הדירות.</p>
+    </div>
+  </div>
+  
+  <div class="browser">
+    <div class="bbar"><img src="img/logo-cream.png" alt="" width="72" height="28"><span id="bIdx">1 / 4</span></div>
+    <div class="track" id="track" tabindex="0" aria-label="הפרויקטים. גלילה לצדדים או חצים"></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+    <div class="bnav"><button class="arr" id="prev" aria-label="הפרויקט הקודם">→</button><div class="tabs" id="tabs"></div><button class="arr" id="next" aria-label="הפרויקט הבא">←</button></div>
+  </div>
+  <p class="disc">ההדמיות להמחשה בלבד. מספרי הדירות המתוכננות כפופים לאישור מוסדות התכנון. מוצגת מבחר מהפרויקטים.</p>
+</div></section>
+
+<style>
+.surface{background:var(--cream);color:var(--char)}
+.surface .lede{color:var(--brown)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:36px}
+.shead .k{color:var(--bronze)}
+.stage{position:relative;aspect-ratio:1800/1119;border-radius:24px;overflow:hidden;background:var(--sand);box-shadow:0 40px 80px -40px #2B262088;touch-action:pan-y;cursor:crosshair}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#solid{--x:50%;--y:45%;--r:130px;-webkit-mask-image:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent var(--r),#000 calc(var(--r) + 60px));mask-image:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent var(--r),#000 calc(var(--r) + 60px))}
+.stage .quote{position:absolute;bottom:clamp(16px,3vw,34px);inset-inline-start:clamp(16px,3vw,38px);font:500 clamp(28px,4.2vw,58px)/1.02 "Frank Ruhl Libre",serif;color:#fff;text-shadow:0 2px 24px #0009;pointer-events:none}
+.pcard{position:absolute;bottom:clamp(16px,3vw,28px);left:clamp(16px,3vw,28px);width:min(270px,40%);background:#FBF8F3f2;border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -20px #0006}
+.pcard small{display:block;color:var(--mute);font-size:13px}
+.pcard b{display:block;font:500 30px/1.1 "Frank Ruhl Libre",serif;margin:4px 0;color:var(--bronze)}
+.pcard span{font-size:14px;color:var(--brown)}
+.sk{position:absolute;top:16px;left:16px;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#2B2620d9;color:var(--cream);font:500 14px Heebo;cursor:pointer;backdrop-filter:blur(6px)}
+@media(max-width:700px){.stage{aspect-ratio:4/5}.pcard{display:none}}
+</style>
+<section class="surface band" id="surface"><div class="wrap">
+  <div class="shead">
+    <div><span class="k">התכנון</span><h2>מהקו הראשון<br>ועד דלת הכניסה.</h2><p class="lede">כל בניין שלנו מתחיל בשרטוט. העבירו את האצבע או העכבר על ההדמיה של הפרויקט בחולון כדי לראות את הקווים שמתחת.</p></div>
+    <a class="btn dark" href="#contact">דברו איתנו</a>
+  </div>
+  <div class="stage" id="stage">
+    <img src="img/holon-sketch.webp" alt="" aria-hidden="true">
+    <img id="solid" src="img/holon.webp" alt="הדמיית הפרויקט בחולון, עם שרטוט שנחשף מתחת">
+    <p class="quote">חושבים בשרטוט.<br>בונים לדורות.</p>
+    <button class="sk" id="sk" aria-pressed="false">הצג את כל השרטוט</button>
+    <div class="pcard"><small>פרויקט בתהליך · חולון</small><b>40 ← כ־140</b><span>דירות היום ← דירות מתוכננות</span></div>
+  </div>
+</div></section>
+
+<style>
+.story{position:relative;height:420svh;background:var(--char)}
+.sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;background:var(--char);transition:background 1s}
+.story[data-s="3"] .sticky{background:#3a2f25}
+.stext{position:relative;height:62%;padding-inline:max(5vw,16px)}
+.stext article{position:absolute;inset-inline:max(5vw,16px);top:50%;transform:translateY(-40%);opacity:0;transition:opacity .6s,transform .6s}
+.stext article.on{opacity:1;transform:translateY(-50%)}
+.stext h2{font-size:clamp(48px,6.4vw,92px)}
+.stext p{font-size:19px;color:var(--soft);margin-top:18px;max-width:34ch}
+.sscene{height:100%;position:relative;overflow:hidden}
+.lyr{position:absolute;inset:0;opacity:0;transition:opacity .9s}
+.lyr svg{width:100%;height:100%}
+.lyr img{position:absolute;inset:6% 6% 12%;width:88%;height:82%;object-fit:cover;border-radius:20px;box-shadow:0 40px 80px -30px #000}
+.story[data-s="0"] .l0,.story[data-s="1"] .l1,.story[data-s="2"] .l2,.story[data-s="3"] .l3{opacity:1}
+.sw{fill:#4a4036}
+.story[data-s="1"] .sw{animation:lite .4s forwards;animation-delay:calc(var(--i)*80ms)}
+@keyframes lite{to{fill:#D1B57D}}
+.cap{position:absolute;bottom:14%;right:9%;background:#2B2620d9;color:var(--cream);font-size:14px;padding:8px 14px;border-radius:999px}
+.pill{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:#221e19e6;border:1px solid #f6efe51f;backdrop-filter:blur(10px)}
+.pill button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:none;color:var(--soft);font:500 15px Heebo;cursor:pointer;white-space:nowrap}
+.pill button[aria-current=true]{background:var(--cream);color:var(--char)}
+@media(max-width:900px){.sticky{grid-template-columns:minmax(0,1fr);grid-template-rows:50% 50%}.sscene{grid-row:1}.stext{grid-row:2;height:100%}.stext article{top:6%;transform:none}.stext article.on{transform:none}.stext h2{font-size:44px}.stext p{font-size:17px}.pill{bottom:12px}.pill button{padding:0 12px;font-size:14px}.lyr img{inset:90px 16px 16px;width:calc(100% - 32px);height:calc(100% - 106px)}}
+</style>
+<section class="story" id="story" data-s="0">
+  <div class="sticky">
+    <div class="stext">
+      <article class="on"><span class="k">שלב ראשון</span><h2>מאתרים.</h2><p>בוחרים מתחמים לפי נתונים: זכויות בנייה, תוכניות מאושרות וכדאיות כלכלית. לא לפי שמועות.</p></article>
+      <article><span class="k">שלב שני</span><h2>מארגנים.</h2><p>פוגשים את הדיירים, מסבירים ושומעים. כל חלון שנדלק הוא משפחה שהצטרפה, עם ליווי משפטי צמוד לאורך כל הדרך.</p></article>
+      <article><span class="k">שלב שלישי</span><h2>מאשרים.</h2><p>תכנון אדריכלי, ועדות והיתרים. התוכנית קודמת לבטון, וממצים את מסלולי הסיוע של המדינה, במיוחד בדרום.</p></article>
+      <article><span class="k">שלב רביעי</span><h2>בונים.</h2><p>הריסה, בנייה ומסירה. בתקופת הבנייה הדיירים מקבלים שכר דירה, וחוזרים לדירה חדשה עם ממ״ד.</p></article>
+    </div>
+    <div class="sscene">
+      <div class="lyr l0"><svg id="map" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+      <div class="lyr l1"><svg id="old" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+      <div class="lyr l2"><img src="img/montefiore-model.webp" alt="מודל התכנון של הפרויקט באשקלון" loading="lazy"><span class="cap">מודל התכנון · אשקלון</span></div>
+      <div class="lyr l3"><img src="img/montefiore.webp" alt="הדמיית הפרויקט באשקלון" loading="lazy"><span class="cap">הדמיה · אשקלון</span></div>
+    </div>
+    <nav class="pill" id="pill" aria-label="שלבי התהליך"></nav>
+  </div>
+</section>
+
+<style>
+.light{background:var(--cream);color:var(--char)}
+.light .lede{color:var(--brown)}
+.light .k{color:var(--bronze)}
+.res .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,90px);align-items:start}
+.gets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+.gets div{background:var(--paper);border-radius:16px;padding:18px;color:var(--brown)}
+.gets b{display:block;font:500 24px "Frank Ruhl Libre",serif;color:var(--bronze)}
+details{border-bottom:1px solid #2B26201f;padding:20px 0}
+summary{font:700 19px Heebo;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--bronze);font-size:26px;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--brown)}
+@media(max-width:860px){.res .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.gets{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="light res band" id="residents"><div class="wrap">
+  <div>
+    <span class="k">לדיירים</span>
+    <h2>גרים בבניין ותיק?<br>זה הבית שמגיע לכם.</h2>
+    <p class="lede">רוב הבניינים בשכונות הוותיקות נבנו לפני עשרות שנים, בלי ממ״ד, בלי מעלית ובלי חניה. בפינוי־בינוי הם מתחלפים בבניין חדש, בלי שהדיירים משלמים על הבנייה.</p>
+    <div class="gets">
+      <div><b>דירה חדשה</b>גדולה יותר, בבניין חדש</div>
+      <div><b>ממ״ד</b>מרחב מוגן בכל דירה</div>
+      <div><b>מעלית</b>לפי התוכנית המאושרת</div>
+      <div><b>שכר דירה</b>לכל תקופת הבנייה</div>
+    </div>
+  </div>
+  <div>
+    <details open><summary>כמה זה עולה לדיירים?</summary><p>בפרויקט פינוי־בינוי היזם נושא בעלויות התכנון, הבנייה והליווי. הדיירים מקבלים דירה חדשה, ובתקופת הבנייה גם שכר דירה. התנאים המדויקים נקבעים בהסכם עם כל בניין.</p></details>
+    <details><summary>מי מייצג את הדיירים?</summary><p>לדיירים יש עורך דין משלהם, שהם בוחרים ושהיזם משלם את שכרו. הוא בודק את ההסכם ושומר על האינטרסים שלהם, בנפרד מאיתנו.</p></details>
+    <details><summary>כמה זמן לוקח התהליך?</summary><p>זה תלוי בשלב התכנוני של המתחם. ההחתמה והתכנון לוקחים בדרך כלל כמה שנים, והבנייה עצמה עוד כשלוש שנים. נעדכן אתכם בכל שלב.</p></details>
+    <details><summary>מה קורה עם דיירים מבוגרים?</summary><p>החוק נותן לדיירים מבוגרים אפשרויות נוספות, כמו דירה חלופית קטנה יותר או מעבר לדיור מוגן. את הפתרון בונים יחד עם המשפחה.</p></details>
+    <details><summary>הבניין שלנו מתאים?</summary><p>השאירו פרטים ונבדוק את הזכויות והתוכניות החלות על המגרש. הבדיקה הראשונית לא עולה לכם כלום.</p></details>
+  </div>
+</div></section>
+
+<style>
+.market{background:var(--char)}
+.market .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,90px);align-items:center}
+.big{font:500 clamp(96px,15vw,200px)/.9 "Frank Ruhl Libre",serif;color:var(--gold)}
+.big small{display:block;font:400 18px/1.5 Heebo;color:var(--soft);margin-top:14px;max-width:30ch}
+.bars{display:grid;gap:14px;margin-top:28px}
+.bar{display:grid;grid-template-columns:4em minmax(0,1fr) 6em;align-items:center;gap:14px}
+.bar .y{font:700 15px Heebo;color:var(--mute)}
+.bar .t{height:34px;background:#f6efe50f;border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:#5a4e42;border-radius:8px}
+.bar.hi .t i{background:var(--gold)}
+.bar .v{font:500 24px "Frank Ruhl Libre",serif;white-space:nowrap;text-align:left}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.facts div{border-top:1px solid #f6efe52e;padding-top:14px;color:var(--soft);font-size:16px}
+.facts b{display:block;color:var(--cream);font:500 28px "Frank Ruhl Libre",serif}
+.src{color:var(--mute);font-size:13px;margin-top:18px}
+@media(max-width:860px){.market .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="market band" id="market"><div class="wrap">
+  <div class="big">×12<small>גידול בהיקף הדירות שאושרו בתוכניות פינוי־בינוי, 2015 לעומת 2025</small></div>
+  <div>
+    <h2 style="font-size:clamp(32px,3.8vw,50px)">התחדשות עירונית היא כבר הדרך העיקרית לבנות בישראל</h2>
+    <div class="bars" role="img" aria-label="יחידות דיור בתוכניות פינוי־בינוי שאושרו: 6,214 ב־2015, 75,925 ב־2025">
+      <div class="bar"><span class="y">2015</span><span class="t"><i style="width:8.2%"></i></span><span class="v">6,214</span></div>
+      <div class="bar hi"><span class="y">2025</span><span class="t"><i style="width:100%"></i></span><span class="v">75,925</span></div>
+    </div>
+    <div class="facts">
+      <div><b>כמחצית</b>מהדירות שאושרו בישראל ב־2025 הן בהתחדשות עירונית</div>
+      <div><b>35% · 28% · 20%</b>מההיתרים, מהתחלות הבנייה ומהדירות שנמכרו, בהתחדשות עירונית</div>
+      <div><b>76 אלף מול 18 אלף</b>דירות שאושרו לעומת דירות שהתחילו להיבנות. מאחורי הסכר עומד הגל הגדול בתולדות הענף</div>
+      <div><b>2 מכל 3</b>דירות בערים הגדולות בלי ממ״ד</div>
+    </div>
+    <p class="src">יחידות דיור בתוכניות פינוי־בינוי שאושרו. מקור: הרשות הממשלתית להתחדשות עירונית ומינהל התכנון, נתוני 2025.</p>
+  </div>
+</div></section>
+
+<style>
+.team .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ron{position:relative;border-radius:24px;overflow:hidden;background:#111}
+.ron img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:60% 20%}
+.ron figcaption{position:absolute;bottom:0;inset-inline:0;padding:22px 24px;background:linear-gradient(to top,#2B2620f2,#2B262000);color:var(--cream)}
+.ron figcaption b{display:block;font:500 30px "Frank Ruhl Libre",serif}
+.ron figcaption span{color:var(--gold)}
+.ron figcaption p{color:var(--soft);font-size:16px;margin-top:6px;max-width:44ch}
+.people{display:grid;gap:12px;margin-top:28px}
+.person{background:var(--paper);border-radius:18px;padding:22px 24px}
+.person h3{font:500 26px "Frank Ruhl Libre",serif;color:var(--bronze)}
+.person p{color:var(--brown);margin-top:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.three div{border-top:2px solid var(--gold);padding-top:10px;font-weight:700}
+.three span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.team .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="light team band" id="team" style="background:var(--sand)"><div class="wrap">
+  <figure class="ron" style="margin:0">
+    <img src="img/ron.webp" alt="רון מלול, מנכ״ל אגם העתיד" loading="lazy">
+    <figcaption><b>רון מלול</b><span>מנכ״ל</span><p>יזם נדל״ן עם יותר מעשרים שנות ניסיון, כולל הקמת אלפי יחידות דיור ברחבי הארץ.</p></figcaption>
+  </figure>
+  <div>
+    <span class="k">מי אנחנו</span>
+    <h2>חברה שמטרתה אחת:<br>לחדש את ישראל.</h2>
+    <p class="lede">אגם העתיד הוקמה ב־2019. אנחנו מתמקדים במגורים בגלל הערך שלהם לאורך זמן, ובגלל ההשפעה שלהם על מרקם החיים בכל שכונה.</p>
+    <div class="people">
+      <div class="person"><h3>נבו בן־שטרית</h3><p>עורך דין לשעבר באחד המשרדים הגדולים בישראל. ליווה מיזמי נדל״ן רבים והוביל מיזמים טכנולוגיים.</p></div>
+    </div>
+    <div class="three"><div>תכנון<span>זכויות, תב״עות והיתרים</span></div><div>משפט<span>הסכמים וליווי הדיירים</span></div><div>ביצוע<span>מהריסה ועד מסירה</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:linear-gradient(180deg,var(--char),#3a2f25)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.lines{display:grid;gap:14px;margin-top:30px;font-size:18px}
+.lines a{color:var(--gold);text-decoration:none;font-weight:700}
+form{background:#f6efe50a;border:1px solid #f6efe51f;border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:15px;color:var(--soft)}
+input,select,textarea{font:16px Heebo;padding:13px 14px;border-radius:12px;border:1px solid #f6efe533;background:#221e19;color:var(--cream);width:100%}
+textarea{min-height:110px;resize:vertical}
+#ok{display:none;padding:14px;border-radius:12px;background:#D1B57D1f;border:1px solid var(--gold)}
+footer{background:var(--char2);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:30px max(5vw,16px)}
+footer img{height:44px;width:auto}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="contact band" id="contact"><div class="wrap">
+  <div>
+    <span class="k">צרו קשר</span>
+    <h2>בואו נבדוק<br>את הבניין שלכם.</h2>
+    <p class="lede">דיירים, נציגויות ובעלי קרקע מוזמנים לפנות. נחזור אליכם עם בדיקה ראשונית של הזכויות והאפשרויות.</p>
+    <div class="lines">
+      <div>טלפון: <a href="tel:0587347777">058-734-7777</a></div>
+      <div>דוא״ל: <a href="mailto:ronmeloul@gmail.com">ronmeloul@gmail.com</a></div>
+      <div>משרד: הארבעה 30, תל אביב</div>
+    </div>
+  </div>
+  <form id="f" novalidate>
+    <div class="row2">
+      <label for="f-name">שם מלא<input id="f-name" name="name" autocomplete="name"></label>
+      <label for="f-phone">טלפון<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+    </div>
+    <div class="row2">
+      <label for="f-city">עיר<input id="f-city" name="city"></label>
+      <label for="f-who">אני<select id="f-who" name="who"><option>דייר בבניין ותיק</option><option>נציג דיירים</option><option>בעל קרקע</option><option>אחר</option></select></label>
+    </div>
+    <label for="f-msg">כתובת הבניין והערות<textarea id="f-msg" name="msg"></textarea></label>
+    <button class="btn" type="submit">שליחה</button>
+    <p id="ok" role="status"></p>
+  </form>
+</div></section>
+<footer><div class="wrap"><img src="img/logo-cream.png" alt="אגם העתיד" width="113" height="44"><span>ייזום ובנייה למגורים והתחדשות עירונית · אשקלון · בת ים · חולון · קריית גת</span><span>© אגם העתיד</span></div></footer>
+
+<script>
+{
+const ST={plan:"בתהליך",done:"נמסר"};
+const P=[
+ {city:"אשקלון",status:"plan",old:49,nt:"259",neu:259,img:"img/montefiore.webp",alt:"הדמיית פרויקט ההתחדשות העירונית של אגם העתיד באשקלון",pos:"50% 60%"},
+ {city:"בת ים",status:"plan",old:18,nt:"כ־63",neu:63,img:"img/yoseftal.webp",alt:"הדמיית פרויקט ההתחדשות העירונית של אגם העתיד בבת ים",pos:"50% 40%"},
+ {city:"חולון",status:"plan",old:40,nt:"כ־140",neu:140,img:"img/holon.webp",alt:"הדמיית פרויקט ההתחדשות העירונית של אגם העתיד בחולון",pos:"50% 45%"},
+ {city:"קריית גת",status:"plan",old:105,nt:"638",neu:638,img:"img/bengera.webp",alt:"הדמיית פרויקט ההתחדשות העירונית של אגם העתיד בקריית גת",pos:"50% 30%",extra:"בנוסף, 6 חנויות בבניין הקיים"}
+];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id);
+
+/* hero */
+const frame=$("frame");
+frame.innerHTML=P.map((p,i)=>`<img class="shot${i===0?" on":""}" src="${p.img}" alt="${p.alt}" style="object-position:${p.pos}" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join("");
+const shots=[...frame.children];
+$("chips").innerHTML=P.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${p.city}<small>${ST[p.status]}</small></button>`).join("");
+let hi=0,auto=null;
+const show=i=>{hi=i;shots.forEach((s,j)=>s.classList.toggle("on",j===i));document.querySelectorAll(".chip").forEach((c,j)=>c.setAttribute("aria-pressed",j===i));$("rOld").textContent=P[i].old;$("rNew").textContent=P[i].nt};
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;clearInterval(auto);show(+b.dataset.i)});
+if(!RM)auto=setInterval(()=>show((hi+1)%4),6500);
+const hero=$("top");
+if(!RM&&matchMedia("(pointer:fine)").matches)hero.addEventListener("pointermove",e=>{const b=hero.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;frame.style.transform=`rotateY(${x*-3}deg) rotateX(${y*2}deg) translate3d(${x*-14}px,${y*-10}px,0)`});
+
+/* project browser */
+const tr=$("track");
+tr.innerHTML=P.map((p,i)=>`<div class="slide" data-i="${i}"><img src="${p.img}" alt="${p.alt}" style="object-position:${p.pos}" loading="lazy"><h3>${p.city}</h3><p>פרויקט ${ST[p.status]} · התחדשות עירונית</p></div>`).join("");
+$("tabs").innerHTML=P.map((p,i)=>`<button data-i="${i}">${p.city}</button>`).join("");
+const slides=[...tr.children];let act=0;
+const panel=i=>{const p=P[i];act=i;
+ $("panel").innerHTML=`<span class="k">פרויקט ${ST[p.status]}</span><h3>${p.city}</h3><p style="color:var(--soft);margin-top:-12px">התחדשות עירונית · פינוי־בינוי</p>
+ <div class="nums"><div><b>${p.old}</b><span>דירות היום</span></div><div class="n"><b>${p.nt}</b><span>דירות מתוכננות</span></div></div>
+ <p class="mult"><b>פי ${(p.neu/p.old).toFixed(1)}</b> דירות בפרויקט</p>${p.extra?`<p style="color:var(--soft);font-size:15px;margin-top:-10px">${p.extra}</p>`:""}
+ <a class="btn" href="#contact">לפרטים על הפרויקט</a>`;
+ slides.forEach((s,j)=>s.classList.toggle("on",j===i));document.querySelectorAll("#tabs button").forEach((b,j)=>b.setAttribute("aria-current",j===i));$("bIdx").textContent=`${i+1} / ${P.length}`};
+const center=(i,sm)=>{const a=slides[i].getBoundingClientRect(),b=tr.getBoundingClientRect();tr.scrollBy({left:(a.left+a.width/2)-(b.left+b.width/2),behavior:sm&&!RM?"smooth":"auto"})};
+const go=i=>{i=(i+4)%4;center(i,true);panel(i)};
+panel(0);center(0,false);
+
+const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)panel(+e.target.dataset.i)}),{root:tr,threshold:[.6]});slides.forEach(s=>tio.observe(s));
+$("prev").onclick=()=>go(act-1);$("next").onclick=()=>go(act+1);
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};
+tr.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(act+1)}if(e.key==="ArrowRight"){e.preventDefault();go(act-1)}});
+slides.forEach((s,i)=>s.addEventListener("click",()=>go(i)));
+
+
+{const X=l=>(l-34.4)*800,Y=l=>(32.2-l)*800;
+ const C=[["תל אביב",32.08,34.78,"done",0,-18],["רמת גן",32.075,34.825,"done",44,6],["בת ים",32.02,34.75,"plan",-46,4],["חולון",32.0,34.785,"plan",16,26],["אשקלון",31.668,34.574,"both",-52,6],["קריית גת",31.61,34.765,"plan",48,6]];
+ let g="";for(let i=0;i<12;i++)g+=`<line x1="${40+i*42}" y1="40" x2="${40+i*42}" y2="560"/><line x1="40" y1="${40+i*44}" x2="500" y2="${40+i*44}"/>`;
+ const sea="M370 40 C340 80 312 100 292 118 S262 170 246 210 S170 360 128 420 S80 520 60 560 L40 560 L40 40Z";
+ $("pmap").innerHTML=`<g stroke="#D1B57D" stroke-opacity=".07">${g}</g><path d="${sea}" fill="#1b1814"/><path d="${sea.replace(/ L40 560 L40 40Z/,"")}" fill="none" stroke="#D1B57D" stroke-opacity=".6" stroke-width="2"/><text x="140" y="250" text-anchor="middle" fill="#7B6F63" font-size="16" font-family="Heebo">הים התיכון</text>`+
+ C.map(([n,la,lo,st,dx,dy])=>{const x=X(lo),y=Y(la),col=st==="done"?"#F6EFE5":"#D1B57D";
+  const ring=st==="both"?`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#F6EFE5" stroke-width="2"/>`:"";
+  return `<circle cx="${x}" cy="${y}" r="20" fill="${col}" opacity=".14"><animate attributeName="r" values="8;24;8" dur="3s" repeatCount="indefinite"/></circle>${ring}<circle cx="${x}" cy="${y}" r="6.5" fill="${st==="both"?"#D1B57D":col}"/><text x="${x+dx}" y="${y+dy}" text-anchor="middle" fill="#F6EFE5" font-size="17" font-weight="700" font-family="Heebo" style="paint-order:stroke;stroke:#221e19;stroke-width:5px">${n}</text>`}).join("")}
+
+/* touchable surface */
+const stage=$("stage"),solid=$("solid");let idle=true,ph=0,full=false;
+const setXY=(x,y)=>{solid.style.setProperty("--x",x+"px");solid.style.setProperty("--y",y+"px")};
+const mv=e=>{idle=false;const b=stage.getBoundingClientRect();setXY(e.clientX-b.left,e.clientY-b.top)};
+stage.addEventListener("pointermove",mv);stage.addEventListener("pointerdown",mv);stage.addEventListener("pointerleave",()=>{idle=true});
+const wander=()=>{if(idle&&!full){ph+=.005;const b=stage.getBoundingClientRect();setXY(b.width*(.5+.24*Math.sin(ph)),b.height*(.4+.16*Math.sin(ph*1.7)))}requestAnimationFrame(wander)};
+if(RM)setXY(stage.clientWidth*.5,stage.clientHeight*.4);else requestAnimationFrame(wander);
+$("sk").onclick=e=>{full=!full;solid.style.setProperty("--r",full?"3000px":"130px");e.target.setAttribute("aria-pressed",full);e.target.textContent=full?"חזרה להדמיה":"הצג את כל השרטוט"};
+
+/* scroll story scenes */
+{let g="";for(let i=0;i<17;i++)g+=`<line x1="${i*50}" y1="0" x2="${i*50}" y2="640"/>`;for(let i=0;i<14;i++)g+=`<line x1="0" y1="${i*50}" x2="800" y2="${i*50}"/>`;
+ $("map").innerHTML=`<g stroke="#D1B57D" stroke-opacity=".08">${g}</g><path d="M560 0 C520 120 470 200 420 300 S300 500 240 640 L0 640 L0 0Z" fill="#221e19"/><path d="M560 0 C520 120 470 200 420 300 S300 500 240 640" fill="none" stroke="#D1B57D" stroke-width="2" stroke-opacity=".7"/>`+
+ [["בת ים",520,150],["חולון",590,185],["אשקלון",345,445],["קריית גת",520,505]].map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="24" fill="#D1B57D" opacity=".18"><animate attributeName="r" values="10;32;10" dur="2.8s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="7" fill="#D1B57D"/><text x="${x+16}" y="${y+7}" fill="#F6EFE5" font-size="22" font-family="Heebo" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#2B2620;stroke-width:6px">${n}</text>`).join("");
+ let w="",k=0;for(let r=0;r<4;r++)for(let c=0;c<7;c++)w+=`<rect class="sw" style="--i:${k++}" x="${244+c*46}" y="${300+r*58}" width="28" height="30" rx="2"/>`;
+ $("old").innerHTML=`<rect x="200" y="270" width="400" height="260" fill="#3a3129"/><rect x="200" y="258" width="400" height="14" fill="#4a4036"/>${[0,1,2].map(i=>`<rect x="${250+i*120}" y="232" width="40" height="26" fill="#4a4036"/><line x1="${270+i*120}" y1="232" x2="${270+i*120}" y2="205" stroke="#4a4036" stroke-width="3"/>`).join("")}${w}<rect x="0" y="530" width="800" height="110" fill="#221e19"/>`}
+const story=$("story"),arts=[...story.querySelectorAll("article")],names=["מאתרים","מארגנים","מאשרים","בונים"];
+$("pill").innerHTML=names.map((n,i)=>`<button data-i="${i}" aria-current="${i===0}">${n}</button>`).join("");
+let st=-1;const upd=()=>{const b=story.getBoundingClientRect(),p=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight))),s=Math.min(3,Math.floor(p*4));
+ if(s!==st){st=s;story.dataset.s=s;arts.forEach((a,i)=>a.classList.toggle("on",i===s));document.querySelectorAll("#pill button").forEach((x,i)=>x.setAttribute("aria-current",i===s))}};
+addEventListener("scroll",upd,{passive:true});upd();
+$("pill").onclick=e=>{const b=e.target.closest("button");if(!b)return;scrollTo({top:story.offsetTop+(story.offsetHeight-innerHeight)*((+b.dataset.i+.5)/4),behavior:RM?"auto":"smooth"})};
+
+/* form */
+const f=$("f"),ok=$("ok");
+f.addEventListener("submit",e=>{e.preventDefault();const n=f.elements.name.value.trim(),ph=f.elements.phone.value.trim();ok.style.display="block";
+ if(!n||!ph){ok.textContent="נא למלא שם וטלפון.";return}
+ const body=`שם: ${n}\nטלפון: ${ph}\nעיר: ${f.elements.city.value}\nפונה בתור: ${f.elements.who.value}\n\n${f.elements.msg.value}`;
+ ok.textContent="תודה. כדי לשלוח, אשרו את הודעת המייל שנפתחה, או התקשרו ל־058-734-7777.";
+ location.href="mailto:ronmeloul@gmail.com?subject="+encodeURIComponent("פנייה מהאתר – "+n)+"&body="+encodeURIComponent(body)});
+}
+</script>
+</body>
+</html>
