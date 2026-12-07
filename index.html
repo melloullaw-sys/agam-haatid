@@ -355,7 +355,11 @@ details p{margin-top:10px;color:var(--brown)}
 </div></section>
 
 <style>
-.team .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.thead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:40px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ron{margin:0}
+.nevo img{object-position:50% 0}
+.ron figcaption small{display:block;color:#f6efe599;font-size:12px;margin-top:8px}
 .ron{position:relative;border-radius:24px;overflow:hidden;background:#111}
 .ron img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:60% 20%}
 .ron figcaption{position:absolute;bottom:0;inset-inline:0;padding:22px 24px;background:linear-gradient(to top,#2B2620f2,#2B262000);color:var(--cream)}
@@ -366,25 +370,21 @@ details p{margin-top:10px;color:var(--brown)}
 .person{background:var(--paper);border-radius:18px;padding:22px 24px}
 .person h3{font:500 26px "Frank Ruhl Libre",serif;color:var(--bronze)}
 .person p{color:var(--brown);margin-top:6px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
 .three div{border-top:2px solid var(--gold);padding-top:10px;font-weight:700}
 .three span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
-@media(max-width:860px){.team .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.thead,.duo{grid-template-columns:minmax(0,1fr)}.ron figcaption{position:static;background:var(--char)}}
 @media(max-width:460px){.three{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="light team band" id="team" style="background:var(--sand)"><div class="wrap">
-  <figure class="ron" style="margin:0">
-    <img src="img/ron.webp" alt="רון מלול, מנכ״ל אגם העתיד" loading="lazy">
-    <figcaption><b>רון מלול</b><span>מנכ״ל</span><p>יזם נדל״ן עם יותר מעשרים שנות ניסיון, כולל הקמת אלפי יחידות דיור ברחבי הארץ.</p></figcaption>
-  </figure>
-  <div>
-    <span class="k">מי אנחנו</span>
-    <h2>חברה שמטרתה אחת:<br>לחדש את ישראל.</h2>
-    <p class="lede">אגם העתיד הוקמה ב־2019. אנחנו מתמקדים במגורים בגלל הערך שלהם לאורך זמן, ובגלל ההשפעה שלהם על מרקם החיים בכל שכונה.</p>
-    <div class="people">
-      <div class="person"><h3>נבו בן־שטרית</h3><p>עורך דין לשעבר באחד המשרדים הגדולים בישראל. ליווה מיזמי נדל״ן רבים והוביל מיזמים טכנולוגיים.</p></div>
-    </div>
-    <div class="three"><div>תכנון<span>זכויות, תב״עות והיתרים</span></div><div>משפט<span>הסכמים וליווי הדיירים</span></div><div>ביצוע<span>מהריסה ועד מסירה</span></div></div>
+  <div class="thead">
+    <div><span class="k">מי אנחנו</span><h2>חברה שמטרתה אחת:<br>לחדש את ישראל.</h2></div>
+    <div><p class="lede" style="margin-top:0">אגם העתיד הוקמה ב־2019. אנחנו מתמקדים במגורים בגלל הערך שלהם לאורך זמן, ובגלל ההשפעה שלהם על מרקם החיים בכל שכונה.</p>
+    <div class="three"><div>תכנון<span>זכויות, תב״עות והיתרים</span></div><div>משפט<span>הסכמים וליווי הדיירים</span></div><div>ביצוע<span>מהריסה ועד מסירה</span></div></div></div>
+  </div>
+  <div class="duo">
+    <figure class="ron"><img src="img/ron.webp" alt="רון מלול, מנכ״ל אגם העתיד" loading="lazy"><figcaption><b>רון מלול</b><span>מנכ״ל</span><p>יזם נדל״ן עם יותר מעשרים שנות ניסיון, כולל הקמת אלפי יחידות דיור ברחבי הארץ.</p></figcaption></figure>
+    <figure class="ron nevo"><img src="img/nevo.webp" alt="נבו בן־שטרית, אגם העתיד" loading="lazy"><figcaption><b>נבו בן־שטרית</b><span>שותף</span><p>עורך דין לשעבר באחד המשרדים הגדולים בישראל. ליווה מיזמי נדל״ן רבים והוביל מיזמים טכנולוגיים.</p><small>צילום: שחר פליישמן</small></figcaption></figure>
   </div>
 </div></section>
 
