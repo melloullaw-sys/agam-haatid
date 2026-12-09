@@ -100,6 +100,7 @@ button,.btn{flex-shrink:0}
     <li style="--i:1"><a href="#top">מחדשים את הערים</a></li>
     <li style="--i:2"><a href="#film">הסרט</a></li>
     <li style="--i:3"><a href="#projects">הפרויקטים</a></li>
+    <li style="--i:4"><a href="#gallery">ההדמיות</a></li>
     <li style="--i:4"><a href="#surface">התכנון</a></li>
     <li style="--i:5"><a href="#story">התהליך</a></li>
     <li style="--i:6"><a href="#residents">לדיירים</a></li>
@@ -297,6 +298,50 @@ button,.btn{flex-shrink:0}
   </div>
   <p class="disc">ההדמיות להמחשה בלבד. מספרי הדירות המתוכננות כפופים לאישור מוסדות התכנון. מוצגת מבחר מהפרויקטים.</p>
 </div></section>
+
+<style>
+.gal{background:radial-gradient(120% 90% at 50% 60%,#3a3129 0%,#221e19 55%,#1a1713 100%);overflow:hidden;position:relative}
+.gal .ghead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.stage3d{position:relative;height:clamp(360px,52vw,560px);perspective:1600px;margin-top:30px;touch-action:pan-y;cursor:grab;user-select:none}
+.stage3d:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.75,.2,1)}
+.ring.drag{transition:none}
+.gcard{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#111;box-shadow:0 40px 70px -30px #000;transition:filter .6s,opacity .6s;filter:brightness(.45) saturate(.7);border:0;padding:0;cursor:pointer}
+.gcard.on{filter:none}
+.gcard img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.gcard span{position:absolute;bottom:12px;inset-inline-start:12px;background:#2B2620d9;color:var(--cream);font:500 13px Rubik;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.floor{position:absolute;left:10%;right:10%;bottom:4%;height:60px;border-radius:50%;background:radial-gradient(closest-side,#D1B57D33,transparent);filter:blur(6px)}
+.gcap{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+.gcap b{font:800 clamp(26px,3vw,38px) Rubik;letter-spacing:-.02em}
+.gcap span{color:var(--soft)}
+.gcap .gbtn{width:48px;height:48px;border-radius:50%;border:1px solid #f6efe540;background:none;color:var(--cream);font-size:20px;cursor:pointer}
+.gdots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.gdots i{width:22px;height:3px;border-radius:2px;background:#f6efe526;transition:background .3s,width .3s}
+.gdots i.on{background:var(--gold);width:40px}
+.lb{position:fixed;inset:0;z-index:70;background:#0d0b09f2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:0;pointer-events:none;transition:opacity .3s;touch-action:pan-y}
+.lb.open{opacity:1;pointer-events:auto}
+.lbtop{display:flex;justify-content:space-between;align-items:center;padding:16px max(3vw,16px);color:var(--cream)}
+.lbtop b{font:800 22px Rubik}.lbtop span{color:var(--soft);font-size:14px;margin-inline-start:10px}
+.lbtop button,.lbnav button{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid #f6efe540;background:none;color:var(--cream);font:500 15px Rubik;cursor:pointer}
+.lb img{width:100%;height:100%;object-fit:contain;padding:0 max(3vw,12px)}
+.lbnav{display:flex;justify-content:center;gap:12px;padding:16px}
+</style>
+<section class="gal band" id="gallery" aria-label="גלריית הדמיות">
+  <div class="wrap">
+    <div class="ghead"><div><span class="k">ההדמיות</span><h2>כך ייראו<br>השכונות החדשות.</h2></div><p class="lede" style="margin-top:0;max-width:40ch">הקרוסלה מסתובבת לבד. אפשר לגרור אותה לצדדים, ולחיצה על הדמיה פותחת אותה במסך מלא.</p></div>
+  </div>
+  <div class="stage3d" id="stage3d"><div class="floor"></div><div class="ring" id="ring"></div></div>
+  <div class="wrap">
+    <div class="gcap"><button class="gbtn" id="gPrev" aria-label="ההדמיה הקודמת">→</button><div style="text-align:center;min-width:12em" aria-live="polite"><b id="gCity">אשקלון</b><br><span id="gType">הדמיה</span></div><button class="gbtn" id="gNext" aria-label="ההדמיה הבאה">←</button></div>
+    <div class="gdots" id="gdots" aria-hidden="true"></div>
+    <p class="disc" style="text-align:center">ההדמיות להמחשה בלבד.</p>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="הדמיה במסך מלא" hidden>
+  <div class="lbtop"><div><b id="lbCity"></b><span id="lbType"></span></div><button id="lbClose">סגירה ✕</button></div>
+  <img id="lbImg" alt="">
+  <div class="lbnav"><button id="lbPrev" aria-label="הקודמת">→</button><button id="lbNext" aria-label="הבאה">←</button></div>
+</div>
 
 <style>
 .surface{background:var(--cream);color:var(--char)}
@@ -665,7 +710,7 @@ if(!RM){const els=[...document.querySelectorAll(".stat b,.big,.bar .v")].filter(
  els.forEach(e=>cio.observe(e));bars.forEach(b=>cio.observe(b))}
 /* hide the floating WhatsApp button where it would cover the hero controls or the story nav */
 {const fab=document.querySelector(".fab"),seen=new Set();const fo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fab.classList.toggle("off",seen.size>0)},{threshold:.15});
- [document.querySelector(".hctl"),document.querySelector(".pill"),document.querySelector(".scount")].forEach(el=>el&&fo.observe(el))}
+ [document.querySelector(".hctl"),document.querySelector(".pill"),document.querySelector(".scount"),document.querySelector(".gcap")].forEach(el=>el&&fo.observe(el))}
 /* scroll-scrubbed transformation sequence */
 {const N=101,cv=$("scv"),cx=cv.getContext("2d"),sec=$("scrub"),lines=[...sec.querySelectorAll(".sl")],imgs=[],tr=[$("tr1"),$("tr2")];let cur=-1,loaded=false,want=0,st=-1;
  const src=i=>`img/seq/f${String(i+1).padStart(3,"0")}.webp`;
@@ -698,6 +743,33 @@ if(!RM&&matchMedia("(pointer:fine)").matches){const g=document.createElement("di
  const close=()=>{m.classList.remove("open");o.setAttribute("aria-expanded","false");document.body.style.overflow="";setTimeout(()=>{m.hidden=true},350);o.focus()};
  o.onclick=open;c.onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)close()});
  $("mlist").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const t=document.querySelector(a.getAttribute("href"));close();setTimeout(()=>t&&t.scrollIntoView({behavior:RM?"auto":"smooth"}),360)})}
+/* 3D carousel of the renders */
+{const G=[["אשקלון","הדמיה","img/g/ash-render.webp"],["אשקלון","מודל התכנון","img/g/ash-model.webp"],["בת ים","הדמיה","img/g/bat-render.webp"],["חולון","הדמיה","img/g/hol-render.webp"],["חולון","חזית","img/g/hol-elev.webp"],["חולון","שרטוט","img/g/hol-sketch.webp"],["קריית גת","הדמיה","img/g/kg-render.webp"]];
+ const N=G.length,ring=$("ring"),stg=$("stage3d"),step=360/N;let idx=0,ang=0,R=400,paused=0,vis=false;
+ ring.innerHTML=G.map((g,i)=>`<button class="gcard" data-i="${i}" aria-label="${g[0]} – ${g[1]}, פתיחה במסך מלא"><img src="${g[2]}" alt="${g[0]} – ${g[1]}" loading="lazy" draggable="false"><span>${g[0]} · ${g[1]}</span></button>`).join("");
+ $("gdots").innerHTML=G.map(()=>"<i></i>").join("");
+ const cards=[...ring.children],dots=[...$("gdots").children];
+ const layout=()=>{const w=Math.min(520,stg.clientWidth*.62),h=w*.66;ring.style.setProperty("--cw",w+"px");ring.style.setProperty("--ch",h+"px");R=Math.round(w/2/Math.tan(Math.PI/N))+30;
+  cards.forEach((c,i)=>c.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`);apply()};
+ const apply=()=>{ring.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`;idx=((Math.round(-ang/step)%N)+N)%N;
+  cards.forEach((c,i)=>c.classList.toggle("on",i===idx));dots.forEach((d,i)=>d.classList.toggle("on",i===idx));$("gCity").textContent=G[idx][0];$("gType").textContent=G[idx][1]};
+ const go=d=>{ang=Math.round(ang/step)*step-d*step;apply()};
+ $("gNext").onclick=()=>{paused=Date.now()+10000;go(1)};$("gPrev").onclick=()=>{paused=Date.now()+10000;go(-1)};
+ let sx=null,sa=0,moved=false;
+ stg.addEventListener("pointerdown",e=>{sx=e.clientX;sa=ang;moved=false;paused=Date.now()+10000;ring.classList.add("drag")});
+ addEventListener("pointermove",e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;ang=sa+dx*.25;apply()});
+ addEventListener("pointerup",()=>{if(sx===null)return;sx=null;ring.classList.remove("drag");ang=Math.round(ang/step)*step;apply()});
+ /* lightbox */
+ const lb=$("lb");let li=0;const show=i=>{li=(i+N)%N;$("lbImg").src=G[li][2];$("lbImg").alt=G[li][0]+" – "+G[li][1];$("lbCity").textContent=G[li][0];$("lbType").textContent=G[li][1]};
+ const open=i=>{show(i);lb.hidden=false;requestAnimationFrame(()=>lb.classList.add("open"));document.body.style.overflow="hidden";$("lbClose").focus()};
+ const close=()=>{lb.classList.remove("open");document.body.style.overflow="";setTimeout(()=>lb.hidden=true,300)};
+ ring.addEventListener("click",e=>{const c=e.target.closest(".gcard");if(!c||moved)return;const i=+c.dataset.i;if(i===idx)open(i);else{ang=-i*step+Math.round((ang+i*step)/360)*360;apply()}});
+ $("lbClose").onclick=close;$("lbNext").onclick=()=>show(li+1);$("lbPrev").onclick=()=>show(li-1);
+ addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(li+1);if(e.key==="ArrowRight")show(li-1)});
+ let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(li+(d<0?1:-1));tx=null});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3}).observe(stg);
+ if(!RM)setInterval(()=>{if(vis&&lb.hidden&&Date.now()>paused&&!document.hidden)go(1)},3200);
+ const gro=new ResizeObserver(layout);gro.observe(stg)}
 }
 </script>
 </body>
