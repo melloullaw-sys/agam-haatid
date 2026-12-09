@@ -73,6 +73,43 @@ button,.btn{flex-shrink:0}
 </header>
 
 <style>
+.scrub{position:relative;height:100svh;min-height:560px;max-height:1000px;background:#0d0b09}
+.sstick{position:relative;height:100%;overflow:hidden}
+#scv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sshade{position:absolute;inset:0;background:linear-gradient(to left,#2B2620e6 0%,#2B262099 34%,#2B262000 60%),linear-gradient(to top,#2B2620d9 0%,#2B262000 30%);pointer-events:none}
+.slines{position:absolute;inset-inline-start:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(620px,88vw);height:2.2em;font-size:clamp(40px,6.4vw,92px)}
+.sl{position:absolute;inset:0;margin:0;font:800 1em/1.02 Rubik,Arial,sans-serif;letter-spacing:-.03em;color:var(--cream);text-shadow:0 2px 30px #2B2620cc;opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity .6s,transform .6s,filter .6s}
+.sl.on{opacity:1;transform:none;filter:none}
+.sl em{font-style:normal;color:var(--gold)}
+.scount{position:absolute;bottom:30px;right:max(5vw,16px);color:var(--cream);font:500 15px Rubik;letter-spacing:.06em;direction:ltr}
+.scount b{font-size:28px;color:var(--gold)}
+.sprog{position:absolute;bottom:0;left:0;right:0;height:3px;background:#f6efe51a}
+.sprog i{display:block;height:100%;width:0;background:var(--gold);margin-inline-start:auto}
+.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.shint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #f6efe540;background:#2B262099;color:var(--cream);font:500 15px Rubik;cursor:pointer;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
+.shint.show{opacity:1;pointer-events:auto}
+@media(max-width:760px){.sshade{background:linear-gradient(to bottom,#2B2620f2 0%,#2B2620b3 34%,#2B262000 56%),linear-gradient(to top,#2B2620cc 0%,#2B262000 26%)}.slines{top:13%;transform:none;font-size:42px}}
+</style>
+<section class="scrub" id="scrub" aria-label="פתיחה: מהבניין הישן לבית החדש">
+  <div class="sstick">
+    <canvas id="scv" role="img" aria-label="בניין ישן מתפרק לקווי שרטוט, ובמקומו עולה בניין מגורים חדש"></canvas>
+    <svg class="trail" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#D1B57D" stop-opacity="0"/><stop offset=".6" stop-color="#F6E3B0"/><stop offset="1" stop-color="#fff"/></linearGradient><filter id="tb"><feGaussianBlur stdDeviation="3"/></filter></defs>
+      <path id="tr1" d="M-20 520 C180 470 300 560 480 430 S760 250 1020 300" fill="none" stroke="url(#tg)" stroke-width="5" filter="url(#tb)" stroke-linecap="round"/>
+      <path id="tr2" d="M-20 560 C220 520 360 600 540 470 S800 330 1020 360" fill="none" stroke="url(#tg)" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>
+    <div class="sshade"></div>
+    <div class="slines">
+      <h2 class="sl on">שבעים שנה.<br>אותם <em>קירות.</em></h2>
+      <h2 class="sl"><em>התוכנית</em><br>קודמת לבטון.</h2>
+      <h2 class="sl">קומה אחרי<br><em>קומה.</em></h2>
+      <h2 class="sl">הבית<br><em>שמגיע לכם.</em></h2>
+    </div>
+    <div class="scount" id="sc"><b>01</b> / 04</div>
+    <button class="shint" id="shint" type="button" aria-label="הפעלה מחדש">↻ שוב</button>
+    <div class="sprog"><i id="sp"></i></div>
+  </div>
+</section>
+
+<style>
 .hero{position:relative;height:100svh;min-height:680px;max-height:1080px;overflow:hidden;background:var(--char2);perspective:1400px}
 .hero .frame{position:absolute;inset:-3%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .hero .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.2s,transform 7s ease-out}
@@ -127,43 +164,6 @@ button,.btn{flex-shrink:0}
   <div class="stat"><b>20+</b><span>שנות ניסיון ביזמות נדל״ן</span></div>
   <div class="stat"><b>2019</b><span>שנת הקמה</span></div>
 </div></div></section>
-
-<style>
-.scrub{position:relative;height:100svh;min-height:560px;max-height:1000px;background:#0d0b09}
-.sstick{position:relative;height:100%;overflow:hidden}
-#scv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sshade{position:absolute;inset:0;background:linear-gradient(to left,#2B2620e6 0%,#2B262099 34%,#2B262000 60%),linear-gradient(to top,#2B2620d9 0%,#2B262000 30%);pointer-events:none}
-.slines{position:absolute;inset-inline-start:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(620px,88vw);height:2.2em;font-size:clamp(40px,6.4vw,92px)}
-.sl{position:absolute;inset:0;margin:0;font:800 1em/1.02 Rubik,Arial,sans-serif;letter-spacing:-.03em;color:var(--cream);text-shadow:0 2px 30px #2B2620cc;opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity .6s,transform .6s,filter .6s}
-.sl.on{opacity:1;transform:none;filter:none}
-.sl em{font-style:normal;color:var(--gold)}
-.scount{position:absolute;bottom:30px;right:max(5vw,16px);color:var(--cream);font:500 15px Rubik;letter-spacing:.06em;direction:ltr}
-.scount b{font-size:28px;color:var(--gold)}
-.sprog{position:absolute;bottom:0;left:0;right:0;height:3px;background:#f6efe51a}
-.sprog i{display:block;height:100%;width:0;background:var(--gold);margin-inline-start:auto}
-.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
-.shint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #f6efe540;background:#2B262099;color:var(--cream);font:500 15px Rubik;cursor:pointer;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
-.shint.show{opacity:1;pointer-events:auto}
-@media(max-width:760px){.sshade{background:linear-gradient(to bottom,#2B2620f2 0%,#2B2620b3 34%,#2B262000 56%),linear-gradient(to top,#2B2620cc 0%,#2B262000 26%)}.slines{top:13%;transform:none;font-size:42px}}
-</style>
-<section class="scrub" id="scrub" aria-label="מהבניין הישן לבית החדש">
-  <div class="sstick">
-    <canvas id="scv" role="img" aria-label="בניין ישן מתפרק לקווי שרטוט, ובמקומו עולה בניין מגורים חדש"></canvas>
-    <svg class="trail" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#D1B57D" stop-opacity="0"/><stop offset=".6" stop-color="#F6E3B0"/><stop offset="1" stop-color="#fff"/></linearGradient><filter id="tb"><feGaussianBlur stdDeviation="3"/></filter></defs>
-      <path id="tr1" d="M-20 520 C180 470 300 560 480 430 S760 250 1020 300" fill="none" stroke="url(#tg)" stroke-width="5" filter="url(#tb)" stroke-linecap="round"/>
-      <path id="tr2" d="M-20 560 C220 520 360 600 540 470 S800 330 1020 360" fill="none" stroke="url(#tg)" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>
-    <div class="sshade"></div>
-    <div class="slines">
-      <h2 class="sl on">שבעים שנה.<br>אותם <em>קירות.</em></h2>
-      <h2 class="sl"><em>התוכנית</em><br>קודמת לבטון.</h2>
-      <h2 class="sl">קומה אחרי<br><em>קומה.</em></h2>
-      <h2 class="sl">הבית<br><em>שמגיע לכם.</em></h2>
-    </div>
-    <div class="scount" id="sc"><b>01</b> / 04</div>
-    <button class="shint" id="shint" type="button" aria-label="הפעלה מחדש">↻ שוב</button>
-    <div class="sprog"><i id="sp"></i></div>
-  </div>
-</section>
 
 <style>
 .film{background:var(--char2)}
@@ -620,11 +620,11 @@ if(!RM){const els=[...document.querySelectorAll(".stat b,.big,.bar .v")].filter(
   $("sp").style.width=(p*100)+"%";
   tr.forEach((t,i)=>{const k=Math.max(0,Math.min(1,(p-.22-i*.04)/.35)),fade=p>.7?Math.max(0,1-(p-.7)/.15):1;t.style.strokeDashoffset=t.dataset.l*(1-k);t.style.opacity=fade*(i?.8:1)})};
  const DUR=11000,HOLD=3500;let t0=null,vis=false,raf=0;
- const allReady=()=>imgs.length===N&&imgs.every(ok);
+ const allReady=()=>imgs.length===N&&imgs.filter(ok).length>=N*.6;
  const frame=t=>{if(!vis){raf=0;return}if(t0===null){if(!allReady()){raf=requestAnimationFrame(frame);return}t0=t}
   const e=t-t0;show(Math.min(1,e/DUR));$("shint").classList.toggle("show",e>DUR);if(e>DUR+HOLD)t0=t;raf=requestAnimationFrame(frame)};
  const first=new Image();first.onload=()=>draw(want,true);first.src=src(0);imgs[0]=first;
- new IntersectionObserver(es=>{if(es[0].isIntersecting)load()},{rootMargin:"1500px 0px"}).observe(sec);
+ load();
  const sro=new ResizeObserver(fit);sro.observe(cv);
  if(RM){load();const fin=()=>{if(allReady())show(1);else setTimeout(fin,300)};fin()}
  else{new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){t0=null;raf=requestAnimationFrame(frame)}},{threshold:.35}).observe(sec)}
