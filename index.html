@@ -28,6 +28,7 @@
    LAYOUT full-bleed chapters alternating charcoal and cream, content to 1240px */
 :root{--ease:var(--ease);--t1:.25s;--t2:.6s;--t3:1s;--char:#2B2620;--char2:#221e19;--char3:#37312a;--cream:#F6EFE5;--paper:#FBF8F3;--sand:#EAE0D1;--gold:#D1B57D;--bronze:#8A5A2B;--brown:#5A4E42;--mute:#7B6F63;--soft:#CAC0AF}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--char)}
 body{margin:0;background:var(--char);color:var(--cream);font:17px/1.65 Rubik,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
@@ -57,6 +58,8 @@ button,.btn{flex-shrink:0}
 .nav ul a{display:block;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--soft);font-size:15px}
 .nav ul a:hover{background:#f6efe514;color:var(--cream)}
 .nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.ivbtn .s{display:none}
+@media(max-width:560px){.ivbtn .l{display:none}.ivbtn .s{display:inline}.nav .btn{padding:0 14px;font-size:14px}.nav{gap:8px;padding-inline-start:12px}.nav .logo img{height:32px}}
 @media(max-width:920px){.nav ul{display:none}.nav .btn{margin-inline-start:auto}}
 </style>
 <header class="nav">
@@ -68,9 +71,9 @@ button,.btn{flex-shrink:0}
     <li><a href="#story">התהליך</a></li>
     <li><a href="#residents">לדיירים</a></li>
     <li><a href="#team">מי אנחנו</a></li>
-    <li><a href="#investors" class="invlink">למשקיעים</a></li>
   </ul>
   <button class="mbtn" id="mOpen" aria-expanded="false" aria-controls="menu"><span></span><span></span>תפריט</button>
+  <a class="btn line invlink ivbtn" href="#investors"><span class="l">כניסה למשקיעים</span><span class="s">משקיעים</span></a>
   <a class="btn" href="#contact">בדיקת בניין חינם</a>
 </header>
 
@@ -661,6 +664,15 @@ footer img{height:44px;width:auto}
 .legal{margin-top:34px;border-top:1px solid #f6efe51f;padding-top:18px;color:var(--mute);font-size:13px;line-height:1.6}
 .req{margin-top:26px;background:#f6efe50a;border:1px solid #f6efe51f;border-radius:20px;padding:24px}
 .req h3{font:800 26px Rubik}
+.dview{position:fixed;inset:0;z-index:80;background:#1a1713;display:grid;grid-template-rows:auto minmax(0,1fr);opacity:0;transition:opacity .3s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dview.open{opacity:1}
+.dbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(3vw,14px);background:#221e19;border-bottom:1px solid #f6efe51a}
+.dbar b{font:700 16px Rubik}.dbar span{color:var(--soft);font-size:13px;margin-inline-start:10px}
+.dbar button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #f6efe540;background:none;color:var(--cream);font:500 15px Rubik;cursor:pointer;flex:none}
+.dpages{overflow-y:auto;padding:16px 12px 40px;display:grid;justify-items:center;gap:14px}
+.dpage{position:relative;background:#fff;box-shadow:0 10px 30px -10px #000;width:min(900px,100%);color:#888;display:grid;place-items:center;font-size:14px}
+.dpage canvas{display:block;width:100%;height:auto;pointer-events:none}
+.dpage::after{content:"לעיון בלבד · אגם העתיד";position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(22px,5vw,46px) Rubik;color:#2B262014;transform:rotate(-28deg);pointer-events:none}
 .status{margin-top:18px;background:var(--char3);border-radius:14px;padding:16px;font-size:15px;color:#e6ddd0}
 .status b{display:block;color:var(--cream);margin-bottom:4px}
 .docs{margin-top:34px}
@@ -689,6 +701,10 @@ footer img{height:44px;width:auto}
       </form>
     </section>
     <section id="opps" hidden></section>
+  </div>
+  <div class="dview" id="dview" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+    <div class="dbar"><div><b id="dtitle"></b><span id="dcount"></span></div><button id="dclose" type="button">סגירה ✕</button></div>
+    <div class="dpages" id="dpages"></div>
   </div>
 </div>
 <a class="fab" href="https://wa.me/972587347777?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%91%D7%A0%D7%99%D7%99%D7%9F%20%D7%9E%D7%95%D7%9C%20%D7%90%D7%92%D7%9D%20%D7%94%D7%A2%D7%AA%D7%99%D7%93" target="_blank" rel="noopener" aria-label="וואטסאפ לאגם העתיד"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3 29l7-2.2c1.9 1 4 1.6 6 1.6 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.9c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.2 16 5.2s10.6 4.6 10.6 10.3S21.8 25.9 16 25.9zm5.8-7.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
@@ -881,9 +897,12 @@ if(!RM&&matchMedia("(pointer:fine)").matches){const g=document.createElement("di
  const dec=async(k,f)=>{const b=new Uint8Array(await (await fetch("inv/"+f)).arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12))};
  const unlock=async pw=>{const k=await derive(pw);const j=JSON.parse(new TextDecoder().decode(await dec(k,"data.bin")));K=k;O=j;return j};
  const pdfIcon='<svg viewBox="0 0 44 52" aria-hidden="true"><path d="M4 2h26l10 10v38H4z" fill="#F6EFE5"/><path d="M30 2v10h10" fill="#CAC0AF"/><rect x="9" y="30" width="26" height="12" rx="2" fill="#8A5A2B"/><text x="22" y="39.5" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Rubik">PDF</text></svg>';
- const openDoc=async(i,dl)=>{const d=O.docs[i],btn=document.querySelector(`[data-doc="${i}"][data-dl="${dl?1:0}"]`),lbl=btn.textContent;btn.textContent="פותח…";
-  try{const buf=await dec(K,d.f),url=URL.createObjectURL(new Blob([buf],{type:"application/pdf"}));const a=document.createElement("a");a.href=url;if(dl)a.download=d.n;else a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-  catch(e){btn.textContent="שגיאה, נסו שוב";setTimeout(()=>btn.textContent=lbl,2500);return}btn.textContent=lbl};
+ const viewDoc=async(i,btn)=>{const d=O.docs[i],v=$("dview"),pages=$("dpages");
+  $("dtitle").textContent=d.t;$("dcount").textContent=`${d.n} עמודים`;pages.innerHTML="";v.hidden=false;requestAnimationFrame(()=>v.classList.add("open"));$("dclose").focus();
+  const slots=[...Array(d.n)].map(()=>{const w=document.createElement("div");w.className="dpage";w.style.aspectRatio="1/1.414";pages.append(w);return w});
+  for(let n=1;n<=d.n;n++){if(v.hidden)break;try{const buf=await dec(K,`${d.p}-${String(n).padStart(3,"0")}.bin`),bmp=await createImageBitmap(new Blob([buf],{type:"image/webp"}));
+    const c=document.createElement("canvas");c.width=bmp.width;c.height=bmp.height;c.getContext("2d").drawImage(bmp,0,0);bmp.close&&bmp.close();const w=slots[n-1];w.style.aspectRatio="";w.append(c)}
+   catch(e){slots[n-1].textContent="העמוד לא נטען";}}};
  const render=o=>{gate.hidden=true;opps.hidden=false;
   opps.innerHTML=`<div class="opp"><div class="shot"><img src="${o.img}" alt="הדמיית ${o.name}, ${o.city}"></div><div>
    <h2>${o.name}</h2><p class="sub">${o.city} · פינוי־בינוי</p>
@@ -894,15 +913,15 @@ if(!RM&&matchMedia("(pointer:fine)").matches){const g=document.createElement("di
     <dl><div><dt>מבנה ההשקעה</dt><dd>הלוואה לפרויקט, שתומר בדירה</dd></div><div><dt>מה מקבלים</dt><dd>זכות ל${o.apt} בפרויקט</dd></div><div><dt>מועד ההמרה</dt><dd>עם קבלת היתר הבנייה</dd></div></dl>
     <button class="btn dark" id="reqOpen" type="button">בקשה לרכישת יחידת השקעה</button></div>
   </div></div>
-  <section class="docs" aria-label="מסמכי הפרויקט"><h3>מסמכי הפרויקט</h3><p style="color:var(--soft);font-size:15px">המסמכים נפתחים רק אחרי הזנת הסיסמה.</p>
-   ${o.docs.map((d,i)=>`<div class="doc">${pdfIcon}<div><b>${d.t}</b><span>${d.d}</span></div><div class="acts"><button type="button" data-doc="${i}" data-dl="0">צפייה</button><button type="button" data-doc="${i}" data-dl="1">הורדה</button></div></div>`).join("")}</section>
+  <section class="docs" aria-label="מסמכי הפרויקט"><h3>מסמכי הפרויקט</h3><p style="color:var(--soft);font-size:15px">המסמכים זמינים לעיון בלבד, בתוך האתר.</p>
+   ${o.docs.map((d,i)=>`<div class="doc">${pdfIcon}<div><b>${d.t}</b><span>${d.d}</span></div><div class="acts"><button type="button" data-doc="${i}">צפייה במסמך</button></div></div>`).join("")}</section>
   <div class="req" id="req" hidden><h3>בקשה לרכישת יחידת השקעה</h3><p style="color:var(--soft);margin-top:6px">זו בקשה בלבד, ואין בה תשלום. ניצור איתך קשר לפגישה, להצגת ההסכם ולבדיקה משפטית.</p>
    <form id="rForm" novalidate><div class="row2"><label for="r-name">שם מלא<input id="r-name" autocomplete="name"></label><label for="r-phone">טלפון<input id="r-phone" type="tel" autocomplete="tel" inputmode="tel"></label></div>
     <label for="r-mail">דוא״ל<input id="r-mail" type="email" autocomplete="email"></label>
     <label for="r-units">מספר יחידות<select id="r-units"><option value="1">יחידה אחת · ${fmt(o.unit)} ₪</option><option value="2">2 יחידות · ${fmt(o.unit*2)} ₪</option><option value="3">3 יחידות · ${fmt(o.unit*3)} ₪</option></select></label>
     <label for="r-note">הערות (לא חובה)<textarea id="r-note"></textarea></label><button class="btn" type="submit">שליחת הבקשה</button><p id="rOk" role="status"></p></form></div>
   <p class="legal">המידע באזור זה מיועד למשקיעים כשירים בלבד ואינו מהווה הצעה לציבור, ייעוץ השקעות או התחייבות. נתוני הפרויקט ומספר הדירות כפופים לאישור מוסדות התכנון, וההדמיה להמחשה בלבד. התוכנית טרם הופקדה ואושרה בוועדה המחוזית. כל השקעה כפופה להסכם השקעה חתום, לבדיקת נאותות ולהוראות כל דין. השקעה בפרויקטי נדל״ן כרוכה בסיכון, ובכלל זה עיכובים בהליכי התכנון והבנייה.</p>`;
-  opps.querySelector(".docs").addEventListener("click",e=>{const b=e.target.closest("button[data-doc]");if(b)openDoc(+b.dataset.doc,b.dataset.dl==="1")});
+  opps.querySelector(".docs").addEventListener("click",e=>{const b=e.target.closest("button[data-doc]");if(b)viewDoc(+b.dataset.doc,b)});
   $("reqOpen").onclick=()=>{$("req").hidden=false;$("req").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});setTimeout(()=>$("r-name").focus(),400)};
   $("rForm").onsubmit=e=>{e.preventDefault();const n=$("r-name").value.trim(),ph=$("r-phone").value.trim(),out=$("rOk");out.innerHTML="";
    if(!n||!ph){out.textContent="נא למלא שם וטלפון.";return}
@@ -913,6 +932,9 @@ if(!RM&&matchMedia("(pointer:fine)").matches){const g=document.createElement("di
  const open=async()=>{inv.hidden=false;requestAnimationFrame(()=>inv.classList.add("open"));document.body.style.overflow="hidden";const ok=O?(render(O),true):await tryRestore();setTimeout(()=>(ok?$("invClose"):$("g-pw")).focus(),80)};
  const close=()=>{inv.classList.remove("open");document.body.style.overflow="";setTimeout(()=>inv.hidden=true,350);if(location.hash==="#investors")history.replaceState(null,"",location.pathname)};
  document.addEventListener("click",e=>{const a=e.target.closest("a.invlink");if(!a)return;e.preventDefault();const m=$("menu");if(m&&!m.hidden){m.classList.remove("open");m.hidden=true;document.body.style.overflow=""}open()});
+ const dv=$("dview"),dclose=()=>{dv.classList.remove("open");setTimeout(()=>{dv.hidden=true;$("dpages").innerHTML=""},300)};
+ $("dclose").onclick=dclose;dv.addEventListener("contextmenu",e=>e.preventDefault());
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&!dv.hidden){e.stopImmediatePropagation();dclose()}},true);
  $("invClose").onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape"&&!inv.hidden)close()});
  $("gForm").onsubmit=async e=>{e.preventDefault();const pw=$("g-pw").value,err=$("gErr"),btn=$("gBtn");
   if(!pw){err.textContent="נא להזין סיסמה.";return}if(!$("g-q").checked||!$("g-t").checked){err.textContent="כדי להיכנס יש לאשר את שתי ההצהרות.";return}
